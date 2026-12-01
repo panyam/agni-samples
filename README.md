@@ -66,12 +66,13 @@ root with no flags.
 Run it from the root.  agni finds `agni.yaml` from a subfolder too, but then reads its paths against
 the folder you're in.  You need agni v0.6.0 or later, the first release that reads OrCAD Capture
 designs, which Clay R6 is read from.  CI reads every design with v0.6.0 and with the latest release,
-v0.8.0.  agni opens the seven binary `.PcbDoc` boards and five of the eleven Allegro `.brd` boards,
+v0.15.4.  agni opens the seven binary `.PcbDoc` boards and five of the eleven Allegro `.brd` boards,
 counting the two under `cadence/`.  BeaglePlay (Allegro 17.4), BeagleV-Fire (17.5), pc069, SLUGS v2,
 Parallella-I and the ADALM1000 were saved by releases agni does not read yet (agni issue 1355), and
 agni does not read an ASCII `.PcbDoc` yet (agni issue 1393).
 
 ```bash
+make install      # install the latest agni release, which make serve runs
 make remote       # fetch the remote/ boards and KiCad's 3D models first, if you want them in the viewer
 make serve        # the viewer over every board, job, native board and house board, at http://127.0.0.1:8080/
 make serve-wasm   # the same, with each design analysed in your browser
