@@ -30,7 +30,7 @@ TAR_IDS := $(shell tar --version 2>/dev/null | grep -q 'GNU tar' \
              && echo "--owner=0 --group=0 --numeric-owner" \
              || echo "--uid 0 --gid 0 --uname '' --gname ''")
 
-.PHONY: all dist clean list verify verify-dist test setup serve serve-wasm site odb-kicad-jobs remote remote-clean \
+.PHONY: all dist clean list verify verify-dist test install setup serve serve-wasm site odb-kicad-jobs remote remote-clean \
         check review diff query trace lexicon pinmap intake trial tour
 
 all: dist
@@ -100,6 +100,11 @@ verify:
 test:
 	@AGNI=$(READ_AGNI) hack/verify_test.sh
 	@hack/fetch_remote_test.sh
+
+# Installs the latest agni release on your PATH, where `make serve` finds it. A binary installed this
+# way downloads its release's viewer the first time it serves, so it needs no WEB_DIR.
+install:
+	go install github.com/panyam/agni/cmd/agni@latest
 
 # Installs the pre-commit hook, which runs the same checks as make verify before every commit.
 setup:
