@@ -42,6 +42,19 @@ all: dist
 # (house/README.md), and HOUSE_DIR moves it to a folder outside the checkout.
 #
 # Every target names all eight mounts, because a --mount replaces agni.yaml's whole table.
+#
+# AGNI_SRC names an agni checkout, to try an engine change here before it is released:
+#   make serve-wasm AGNI_SRC=../agni
+# Each target that runs agni first builds what it needs in that checkout, then runs its bin/agni
+# with its web/. serve builds the binary and the viewer, and serve-wasm and site add the wasm engine.
+# The checkout needs `make web-install` once. agni.wasm and bin/agni must carry the same build id
+# (agni issue 1525), so the binary is always rebuilt with the wasm.
+AGNI_SRC  ?=
+ifneq ($(AGNI_SRC),)
+AGNI      := $(abspath $(AGNI_SRC))/bin/agni
+WEB_DIR   := $(abspath $(AGNI_SRC))/web
+endif
+src_build = $(if $(AGNI_SRC),$(MAKE) --no-print-directory -C $(AGNI_SRC) $(1))
 AGNI      ?= agni
 PORT      ?= 8080
 WEB_DIR   ?=
@@ -60,17 +73,20 @@ export AGNI_MODEL_VARS ?= ANT3DMDL=$(CURDIR)/remote/antmicro-models/hardware-com
 SERVE     = $(AGNI) serve $(MOUNTS) --addr 127.0.0.1:$(PORT) $(WEB_FLAG) $(if $(MCP),--mcp)
 
 serve:
+	$(call src_build,agni ui)
 	$(SERVE)
 
 # The same, with each design analysed in the browser. If a design is bigger than serve's
 # --wasm-max-bytes, it goes to the server engine, and the page says so.
 serve-wasm:
+	$(call src_build,agni ui wasm)
 	$(SERVE) --engine wasm
 
 # The whole set as static files, the way agni's public demo is built, for any static server:
 #   make site && python3 -m http.server -d site
 # The viewer needs a web/ with the wasm engine built (`make ui wasm` in an agni checkout).
 site:
+	$(call src_build,agni ui wasm)
 	$(AGNI) site $(SITE_DIR) $(WEB_FLAG) \
 	  $(foreach b,$(notdir $(wildcard boards/*)),--seed $(b)=boards/$(b)) --seed odb=odb --seed cadence=cadence
 
@@ -78,7 +94,7 @@ site:
 # folders need which. Name an agni to read every design too: make verify AGNI=agni. Without
 # one the reads are skipped, since the default AGNI need not exist. `make test` checks verify itself
 # the same way.
-READ_AGNI = $(if $(filter command% environment%,$(origin AGNI)),$(AGNI))
+READ_AGNI = $(if $(or $(AGNI_SRC),$(filter command% environment%,$(origin AGNI))),$(AGNI))
 
 # The boards remote/remote.pin names, fetched from their publishers' repos into remote/ through a
 # cache in ~/.cache/agni/samples, so each is downloaded once per machine. Every other remote/<name>.pin
@@ -95,14 +111,17 @@ remote-clean:
 	@hack/clean_remote.sh
 
 verify:
+	$(call src_build,agni)
 	@AGNI=$(READ_AGNI) HOUSE_DIR=$(HOUSE_DIR) hack/verify.sh
 
 test:
+	$(call src_build,agni)
 	@AGNI=$(READ_AGNI) hack/verify_test.sh
 	@hack/fetch_remote_test.sh
 
 # Installs the latest agni release on your PATH, where `make serve` finds it. A binary installed this
-# way downloads its release's viewer the first time it serves, so it needs no WEB_DIR.
+# way downloads its release's viewer the first time it serves, so it needs no WEB_DIR. A build inside
+# an agni checkout reports a commit instead of its tag, and gets no viewer (agni issue 2187).
 install:
 	go install github.com/panyam/agni/cmd/agni@latest
 
@@ -136,11 +155,13 @@ $(REPORTS):
 
 # The findings as text, and the verdict report as one HTML page.
 check: | $(REPORTS)
+	$(call src_build,agni)
 	$(AGNI) check $(MOUNTS) $(DESIGN)
 	$(AGNI) check $(MOUNTS) $(DESIGN) --format html -o $(REPORTS)/$(NAME)-check.html
 
 # A checklist walk. CHECKLIST is a manifest file, or the name of a checklist in the design's project.
 review: | $(REPORTS)
+	$(call src_build,agni)
 	$(AGNI) review $(MOUNTS) $(DESIGN) --checklist $(CHECKLIST)
 	$(AGNI) review $(MOUNTS) $(DESIGN) --checklist $(CHECKLIST) --format html -o $(REPORTS)/$(NAME)-review.html
 
@@ -149,33 +170,40 @@ review: | $(REPORTS)
 diff:
 	$(call need,A)
 	$(call need,B)
+	$(call src_build,agni)
 	$(AGNI) diff $(MOUNTS) $(A) $(B) $(if $(RENAME_APPROX),--rename-approx)
 
 # A query set. SET is a set file, or the name of one in the design's project queries/.
 query:
+	$(call src_build,agni)
 	$(AGNI) query $(MOUNTS) $(DESIGN) --set $(SET)
 
 # The series path between two pins, as <ref-des>.<pin>.
 trace:
 	$(call need,FROM)
 	$(call need,TO)
+	$(call src_build,agni)
 	$(AGNI) trace $(MOUNTS) $(DESIGN) --from $(FROM) --to $(TO)
 
 # The vocabulary agni uses to read the design's names, for the verify-lexicon skill.
 lexicon:
+	$(call src_build,agni)
 	$(AGNI) lexicon $(MOUNTS) $(DESIGN)
 
 # A row for each pin in the design's io_map, to sign off against the netlist and the datasheet.
 pinmap: | $(REPORTS)
+	$(call src_build,agni)
 	$(AGNI) check $(MOUNTS) $(DESIGN) --verdicts --format csv --table pin_map -o $(REPORTS)/$(NAME)-pins.csv
 
 # The sanitized summary: parts and rail nominals, with no net name or topology in it.
 intake: | $(REPORTS)
+	$(call src_build,agni)
 	$(AGNI) intake $(MOUNTS) $(DESIGN) > $(REPORTS)/$(NAME)-intake.md
 	@echo "wrote $(REPORTS)/$(NAME)-intake.md"
 
 # The trial report: counts and timings, with no name from the design in it.
 trial: | $(REPORTS)
+	$(call src_build,agni)
 	$(AGNI) trial $(MOUNTS) $(DESIGN) -o $(REPORTS)/$(NAME)-trial.md
 
 # Every target above on Glasgow, so a team sees each output before adding a board. The trace runs
