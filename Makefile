@@ -107,8 +107,8 @@ test:
 	@AGNI=$(READ_AGNI) hack/verify_test.sh
 	@hack/fetch_remote_test.sh
 
-# Installs the latest agni release. Run it outside an agni checkout, so Go fetches the release and
-# the binary reports its tag (agni issue 2187).
+# Installs the latest agni release. Go fetches it from the module proxy, so the binary reports its tag
+# and downloads its viewer. A build inside an agni checkout reports a commit instead (agni issue 2187).
 install:
 	go install github.com/panyam/agni/cmd/agni@latest
 
