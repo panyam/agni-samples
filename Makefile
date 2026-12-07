@@ -41,7 +41,7 @@ all: dist
 # MCP=1 also serves agni's analysis to an agent at /mcp. The house mount holds a team's own boards
 # (house/README.md), and HOUSE_DIR moves it to a folder outside the checkout.
 #
-# Every target names all seven mounts, because a --mount replaces agni.yaml's whole table.
+# Every target names all eight mounts, because a --mount replaces agni.yaml's whole table.
 #
 # AGNI_SRC names an agni checkout, to try an engine change here before it is released:
 #   make serve-wasm AGNI_SRC=../agni
@@ -61,8 +61,15 @@ WEB_DIR   ?=
 SITE_DIR  ?= site
 HOUSE_DIR ?= house
 MOUNTS    := --mount boards=boards --mount odb=odb --mount cadence=cadence --mount allegro=allegro --mount altium=altium \
-             --mount remote=remote --mount house=$(HOUSE_DIR)
+             --mount remote=remote --mount revisions=revisions --mount house=$(HOUSE_DIR)
 WEB_FLAG  = $(if $(WEB_DIR),--web-dir $(WEB_DIR))
+# agni takes a KiCad part's height from its 3D model, found under AGNI_MODEL_PATH (agni issue 1652).
+# make remote fetches the models. An environment variable rather than --model-path or agni.yaml's
+# model_paths, because an agni older than the flag rejects both and ignores the variable.
+export AGNI_MODEL_PATH ?= $(CURDIR)/remote/kicad-models
+# Jetson names Antmicro's models through ${ANT3DMDL} (agni issue 1687). An agni older than the variable
+# ignores it.
+export AGNI_MODEL_VARS ?= ANT3DMDL=$(CURDIR)/remote/antmicro-models/hardware-components
 SERVE     = $(AGNI) serve $(MOUNTS) --addr 127.0.0.1:$(PORT) $(WEB_FLAG) $(if $(MCP),--mcp)
 
 serve:
@@ -90,10 +97,15 @@ site:
 READ_AGNI = $(if $(or $(AGNI_SRC),$(filter command% environment%,$(origin AGNI))),$(AGNI))
 
 # The boards remote/remote.pin names, fetched from their publishers' repos into remote/ through a
-# cache in ~/.cache/agni/samples, so each is downloaded once per machine. remote-clean lists cache
+# cache in ~/.cache/agni/samples, so each is downloaded once per machine. Every other remote/<name>.pin
+# names 3D models, such as KiCad's or Antmicro's, and they come the same way, into remote/<name>/. remote-clean lists cache
 # files unused for 30 days and deletes them only when you answer y.
 remote:
 	@hack/fetch_remote.sh
+	@for pin in remote/*.pin; do \
+	  [ "$$pin" = remote/remote.pin ] && continue; \
+	  hack/fetch_remote.sh "$$pin" "$${pin%.pin}"; \
+	done
 
 remote-clean:
 	@hack/clean_remote.sh
@@ -107,8 +119,9 @@ test:
 	@AGNI=$(READ_AGNI) hack/verify_test.sh
 	@hack/fetch_remote_test.sh
 
-# Installs the latest agni release. Go fetches it from the module proxy, so the binary reports its tag
-# and downloads its viewer. A build inside an agni checkout reports a commit instead (agni issue 2187).
+# Installs the latest agni release on your PATH, where `make serve` finds it. A binary installed this
+# way downloads its release's viewer the first time it serves, so it needs no WEB_DIR. A build inside
+# an agni checkout reports a commit instead of its tag, and gets no viewer (agni issue 2187).
 install:
 	go install github.com/panyam/agni/cmd/agni@latest
 
@@ -273,11 +286,22 @@ $(DIST)/altium-$(VERSION).tar.gz:
 	find altium -type f ! -name '._*' | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9 > $@
 
 # remote-boards: where to fetch the boards this repo may not redistribute, and nothing else. It holds
-# remote/remote.pin, the URLs at fixed commits and their sha256. The engine fetches each board from
+# remote/remote.pin, the URLs at fixed commits and their sha256, and remote/kicad-models.pin, the
+# KiCad library models the boards name. The engine fetches each board from
 # its publisher through hack/fetch_remote.sh's cache (PROVENANCE.md, "Boards fetched from upstream").
 $(DIST)/remote-boards-$(VERSION).tar.gz:
 	@mkdir -p $(DIST)
 	git ls-files remote | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9 > $@
+
+# revisions: later revisions of the boards above, both views each, for comparing two revisions in
+# agni. Each is about the size of its board's oracle-corpus entry, so it ships apart and only a
+# demo or a revision example fetches it.
+$(DIST)/revisions-$(VERSION).tar.gz:
+	@mkdir -p $(DIST)
+	find revisions -type f ! -name '._*' \
+	  \( -name '*.kicad_sch' -o -name '*.kicad_pcb' -o -name '*.kicad_pro' -o -name '*.kicad_dru' \
+	     -o -name 'design.yaml' -o -name 'LICENSE' -o -name 'README.md' \) \
+	  | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9 > $@
 
 # cadence-exports: designs that Cadence's tools exported in formats agni reads today, byte-identical
 # to their publishers'. The ODB++ jobs from Allegro sit under odb/allegro/, beside odb/altium/. The
@@ -292,7 +316,7 @@ dist: $(DIST)/tutorial-board-$(VERSION).tar.gz $(DIST)/oracle-corpus-$(VERSION).
       $(DIST)/odb-altium-$(VERSION).tar.gz $(DIST)/odb-kicad-$(VERSION).tar.gz \
       $(DIST)/allegro-$(VERSION).tar.gz $(DIST)/allegro-boards-$(VERSION).tar.gz \
       $(DIST)/cadence-exports-$(VERSION).tar.gz $(DIST)/altium-$(VERSION).tar.gz \
-      $(DIST)/remote-boards-$(VERSION).tar.gz
+      $(DIST)/remote-boards-$(VERSION).tar.gz $(DIST)/revisions-$(VERSION).tar.gz
 	@cd $(DIST) && shasum -a 256 *-$(VERSION).tar.gz > SHA256SUMS
 	@echo
 	@echo "built $(VERSION):"

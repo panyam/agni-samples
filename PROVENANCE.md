@@ -503,6 +503,83 @@ extract, ODB++ job and netlist are this board's second views.
 
 `.brd` header `03 0c 13 00`, Allegro 16.4.
 
+### KiCad's 3D models (`remote/kicad-models/`)
+
+| | |
+|---|---|
+| Upstream | KiCad's 3D model library, by the KiCad library team |
+| Source | [kicad/libraries/kicad-packages3D](https://gitlab.com/kicad/libraries/kicad-packages3D), tag `10.0.6`, commit `e62ed1fc` |
+| Licence | CC-BY-SA 4.0, with an exception for designs that use the library |
+| Fetched | the STEP models that Cynthion, Glasgow and MNT Reform name and KiCad 10's library still has, and the `.wrl` mesh beside each from tag `9.0.0`, commit `d5db5cea` |
+
+The KiCad boards above name each part's 3D model, and agni takes the part's height from it (agni
+issue 1652). The licence would let this repo ship them, with attribution and under the same licence.
+They are fetched instead, like the boards above, so the repo stays one licence lighter. Each file
+hashes the same as KiCad 10.0.6's installed library. KiCad 10 ships STEP only, so each model's `.wrl`
+mesh comes from KiCad 9.0.0. agni draws those meshes in its stack view (agni issue 1652).
+
+With them, agni gives a height to 213 of Glasgow's 265 parts, 279 of Cynthion's 348 and 467 of MNT
+Reform's 529. The rest name models that KiCad 10's library no longer has, or that sit beside the
+board and its repo does not ship. Jetson names Antmicro's own library through `${ANT3DMDL}`, so it
+gets none yet. RoyalBlue54L's board file does not parse (agni issue 681), so its models are left out.
+
+### Antmicro's 3D models (`remote/antmicro-models/`)
+
+| | |
+|---|---|
+| Upstream | Antmicro's hardware components library |
+| Source | [antmicro/hardware-components](https://github.com/antmicro/hardware-components), `gltf-models/`, each model's `LOD2/` version, commit `2efa3967` |
+| Licence | Apache-2.0 |
+| Fetched | the glTF model, with its `.bin`, for each of Jetson's model names the library has |
+
+Jetson's board names each part's model as `${ANT3DMDL}/<name>.step`, and Antmicro does not publish
+that STEP library. It publishes glTF models of the same parts, and agni reads the glTF beside each
+named `.step` (agni issue 1687). 48 of Jetson's 67 model names have one, covering 938 of its 1011
+parts. The pin takes Antmicro's LOD2 version of each, with about a third of the triangles, since agni
+draws them in its stack view (agni issue 1652). Each LOD2 extent is within 0.04 mm of the full model's.
+The licence would let this repo ship them. They are fetched instead, because they come to about 16 MB.
+
+## Later revisions (`revisions/`)
+
+A later revision of a board above, so agni can compare two real revisions of one design. Each ships
+in the `revisions` tarball rather than in `oracle-corpus`, since each is about the size of its
+board's entry there, and only a demo or a revision example reads it.
+
+### Jetson AGX Thor baseboard, rev 1.1.2 (`revisions/jetson-agx-thor-baseboard-1.1.2/`)
+
+| | |
+|---|---|
+| Upstream | Antmicro, baseboard for NVIDIA Jetson AGX Thor, rev 1.1.2 (the schematic's title block says 1.1.2, dated 2026-04-15) |
+| Source | [antmicro/jetson-agx-thor-baseboard](https://github.com/antmicro/jetson-agx-thor-baseboard), repo root, commit `3411086e` ("Revision bump") |
+| Licence | Apache-2.0 (`revisions/jetson-agx-thor-baseboard-1.1.2/LICENSE`, the repo's own) |
+| Copyright | (c) 2025-2026 Antmicro |
+| Taken | 2026-11-12 |
+| Modifications | **None.**  Design files are byte-identical to upstream at that commit. |
+| Not included | the `img/` renders. Upstream has no `level_shifter_x8.kicad_sch` or `usb.kicad_sch` at this commit, and no sheet of 1.1.2 references them, so the folder holds two fewer sheets than rev 1.1.0's |
+| Added | `design.yaml`, agni's descriptor (Apache-2.0), matching rev 1.1.0's so the two read the same way |
+
+Rev 1.1.0 is `boards/jetson-agx-thor-baseboard`. Between them Antmicro moved the fan's PWM to a new
+regulator on the DCDC sheet, reworked the input power path, added a recovery and reset header (J21)
+and test points on the power rails, and changed some capacitors from 0402 to 0603. Rev 1.1.3 is
+`revisions/jetson-agx-thor-baseboard-1.1.3`, below.
+
+### Jetson AGX Thor baseboard, rev 1.1.3 (`revisions/jetson-agx-thor-baseboard-1.1.3/`)
+
+| | |
+|---|---|
+| Upstream | Antmicro, baseboard for NVIDIA Jetson AGX Thor, rev 1.1.3 (the schematic's title block says 1.1.3, dated 2026-06-24) |
+| Source | [antmicro/jetson-agx-thor-baseboard](https://github.com/antmicro/jetson-agx-thor-baseboard), repo root, commit `8e087f4f` ("Bump version on schematic to 1.1.3") |
+| Licence | Apache-2.0 (`revisions/jetson-agx-thor-baseboard-1.1.3/LICENSE`, the repo's own) |
+| Copyright | (c) 2025-2026 Antmicro |
+| Taken | 2026-11-12 |
+| Modifications | **None.**  Design files are byte-identical to upstream at that commit. |
+| Not included | the `img/` renders and the `doc/` folder |
+| Added | `design.yaml`, agni's descriptor (Apache-2.0), matching rev 1.1.0's so the revisions read the same way |
+
+Upstream's current revision, and the corpus's first board saved by KiCad 10, which keeps bus
+aliases in the `.kicad_pro` rather than in the schematic. agni reads them from there since agni
+issue 1560. Over 1.1.2 it adds 23 parts and drops 3.
+
 ## Reciprocal licences
 
 Suppose someone distributes a MODIFIED design under a strongly reciprocal licence (CERN-OHL-S, GPL),
