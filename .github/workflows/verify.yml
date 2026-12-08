@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        agni: [v0.6.0, v0.15.4]
+        agni: [v0.6.0, v0.15.14]
     name: read (agni ${{ matrix.agni }})
     env:
       AGNI_VERSION: ${{ matrix.agni }}
