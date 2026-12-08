@@ -82,7 +82,8 @@ make site         # the whole set as static files in site/, the way agni's publi
 `AGNI` names the binary and defaults to the `agni` on your PATH.  A release binary carries the
 viewer.  To try an unreleased agni, name a checkout of it: `make serve-wasm AGNI_SRC=../agni`.
 Each target then builds what it needs in that checkout and runs its `bin/agni` with its `web/`.
-The checkout needs `make web-install` once.  `PORT` moves the server, and `MCP=1` also serves
+The checkout needs `make web-install` once.  `make serve` keeps the designs people add with New
+in `.agni/`, which git ignores, and `STORE= UPLOADS=` turns that off.  `PORT` moves the server, and `MCP=1` also serves
 agni's analysis to an agent at `/mcp`.
 
 `serve-wasm` caps a design at serve's `--wasm-max-bytes` (128 MB).  A bigger one goes to the server

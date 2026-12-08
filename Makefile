@@ -35,11 +35,13 @@ TAR_IDS := $(shell tar --version 2>/dev/null | grep -q 'GNU tar' \
 
 all: dist
 
-# Serving the checkout. AGNI is the agni binary. A release binary carries the viewer. A dev build
-# (`make agni` in an agni checkout) carries none, so name its web/ too:
-#   make serve AGNI=../agni/bin/agni WEB_DIR=../agni/web
-# MCP=1 also serves agni's analysis to an agent at /mcp. The house mount holds a team's own boards
-# (house/README.md), and HOUSE_DIR moves it to a folder outside the checkout.
+# Serving the checkout. AGNI is the agni binary. A release binary carries the viewer, and AGNI_SRC
+# below runs a dev build. MCP=1 also serves agni's analysis to an agent at /mcp. The house mount holds
+# a team's own boards (house/README.md), and HOUSE_DIR moves it to a folder outside the checkout.
+#
+# The server keeps the designs people make with New in STORE, and their files in UPLOADS. Both sit
+# under .agni/, which git ignores, so they survive a restart and never get committed. Without a store,
+# agni refuses to create a design. Pass STORE= UPLOADS= to serve without them.
 #
 # Every target names all eight mounts, because a --mount replaces agni.yaml's whole table.
 #
@@ -59,6 +61,8 @@ AGNI      ?= agni
 PORT      ?= 8080
 WEB_DIR   ?=
 SITE_DIR  ?= site
+STORE     ?= $(CURDIR)/.agni/meta
+UPLOADS   ?= $(CURDIR)/.agni/files
 HOUSE_DIR ?= house
 MOUNTS    := --mount boards=boards --mount odb=odb --mount cadence=cadence --mount allegro=allegro --mount altium=altium \
              --mount remote=remote --mount revisions=revisions --mount house=$(HOUSE_DIR)
@@ -70,7 +74,8 @@ export AGNI_MODEL_PATH ?= $(CURDIR)/remote/kicad-models
 # Jetson names Antmicro's models through ${ANT3DMDL} (agni issue 1687). An agni older than the variable
 # ignores it.
 export AGNI_MODEL_VARS ?= ANT3DMDL=$(CURDIR)/remote/antmicro-models/hardware-components
-SERVE     = $(AGNI) serve $(MOUNTS) --addr 127.0.0.1:$(PORT) $(WEB_FLAG) $(if $(MCP),--mcp)
+STORE_FLAGS = $(if $(STORE),--store file://$(STORE)) $(if $(and $(STORE),$(UPLOADS)),--uploads file://$(UPLOADS))
+SERVE     = $(AGNI) serve $(MOUNTS) --addr 127.0.0.1:$(PORT) $(WEB_FLAG) $(STORE_FLAGS) $(if $(MCP),--mcp)
 
 serve:
 	$(call src_build,agni ui)
