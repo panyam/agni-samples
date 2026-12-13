@@ -1,0 +1,45 @@
+# The project a team would keep for the Jetson baseboard, for agni's deploy/team to seed (see
+# team/team.seed). Seeding pushes it as a library, how to read the board, and a rule set, what to
+# check it for. It is ours, under this repo's Apache-2.0, and it adapts agni's
+# examples/jetson-project.
+name: jetson
+title: Jetson AGX Thor baseboard
+
+# The built-in vocabulary finds this board's rails named the usual way, such as +3V3 and VCC_IN. It
+# misses rails named for what they feed: the camera supplies, the USB-C ports' VBUS and the fan.
+conventions:
+  name: jetson
+  lexicon:
+    net:
+      rail:
+        patterns:
+          - "^CSI[AB]_([0-9]+V[0-9]*|I2C_VCC)$"
+          - "^USBC[0-9]_VBUS$"
+          - "^FAN_VDD$"
+          - "^(PDC_LDO|FTDI)_[0-9]+V[0-9]*$"
+  rules:
+    - name: active-low-overbar
+      severity: warning
+      why: "house style writes an active-low signal with KiCad's overbar, ~{NAME}, never a trailing n"
+      allow: ["[^n]$", "[a-z]n$"]
+
+checklists:
+  review:
+    name: Jetson baseboard design review
+    areas:
+      - name: Power
+        items:
+          - {id: P1, title: every rail carries a bulk capacitor, rule: bulk-cap}
+          - {id: P2, title: every rail carries decoupling, rule: decoupling-present}
+          - {id: P3, title: the input is protected against reverse polarity, rule: reverse-blocking-absent}
+          - {id: P4, title: every rail is probeable during bring-up, rule: test-point-coverage}
+      - name: Interfaces
+        items:
+          - {id: I1, title: exposed signals have ESD protection, rule: esd-protection}
+          - {id: I2, title: every I2C bus has pull-ups, rule: i2c-pull-up}
+      - name: House style
+        items:
+          - {id: H1, title: active-low signals use the overbar, rule: jetson/active-low-overbar}
+      - name: Board
+        items:
+          - {id: B1, title: no track is below the board's minimum width, rule: track-width}

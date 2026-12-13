@@ -148,6 +148,28 @@ except the intake and trial reports.  `DESIGN` and the other variables in the ta
 from the make command line only.  So if your shell exports `DESIGN` for another project's Makefile,
 these targets don't see it.
 
+## A team's server, seeded from these
+
+agni's `make team-up` runs a team's install on this machine: two serve replicas and an ingest pod
+over Postgres and an object store, on kind.  `make team-seed` then fills it from this checkout, the
+way a team's engineers would push their boards.  `team/team.seed` says what goes where.  Each line
+names a project, the folder of its `project.yaml` or `-`, a series and one design folder, and a
+series' revisions are listed oldest first.  The Jetson baseboard at 1.1.0, 1.1.2 and 1.1.3 becomes
+DV0 `@1` to `@3`.
+
+Seeding pushes a copy of each folder, since a push writes the series into the folder's
+`design.yaml`.  Nothing in this checkout changes.  `team/projects/` holds the two project configs
+the seed names.  Each one becomes a library, how to read its boards, and a rule set, what to check
+them for.  They are ours, under Apache-2.0.
+
+A team's install reads more than this repo carries yet.  agni's image bundles KiCad's, xschem's and
+gEDA's symbol libraries, and `make remote` fetches KiCad's 3D models.  Still missing here:
+
+- a part library with a BOM mapping, as a team keeps for its approved parts
+- datasheet parameters and interface profiles in a project, rather than only in agni's examples
+- a query set a project names
+- a series whose revisions came from Altium or Allegro rather than KiCad
+
 ## Using these from the engine
 
 The engine fetches a **pinned release tarball**, verified by checksum, into a gitignored directory.

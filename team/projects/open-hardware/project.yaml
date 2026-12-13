@@ -1,0 +1,29 @@
+# One project config several small boards share, the way a team keeps one house style across its
+# boards, for agni's deploy/team to seed (see team/team.seed). It is ours, under this repo's
+# Apache-2.0.
+name: open-hardware
+title: Open hardware
+
+conventions:
+  name: open-hardware
+  rules:
+    - name: active-low-overbar
+      severity: warning
+      why: "house style writes an active-low signal with KiCad's overbar, ~{NAME}, never a trailing n"
+      allow: ["[^n]$", "[a-z]n$"]
+
+checklists:
+  review:
+    name: House design review
+    areas:
+      - name: Power
+        items:
+          - {id: P1, title: every rail carries decoupling, rule: decoupling-present}
+          - {id: P2, title: the input is protected against reverse polarity, rule: reverse-blocking-absent}
+      - name: Interfaces
+        items:
+          - {id: I1, title: exposed signals have ESD protection, rule: esd-protection}
+          - {id: I2, title: every I2C bus has pull-ups, rule: i2c-pull-up}
+      - name: House style
+        items:
+          - {id: H1, title: active-low signals use the overbar, rule: open-hardware/active-low-overbar}

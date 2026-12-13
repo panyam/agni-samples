@@ -603,3 +603,10 @@ These designs were considered and left out.  They're recorded here so nobody rep
 
 If a test needs one of these, it should read it from a local KiCad installation. When the file is
 absent, the test should skip loudly, never silently.
+
+## team/
+
+Ours, under Apache-2.0, not taken from anyone.  `team/team.seed` lists the projects, series and
+revisions agni's `make team-seed` pushes, by their folders in this repo.  `team/projects/jetson`
+adapts agni's `examples/jetson-project` config.  `team/projects/open-hardware` is a generic house
+style.  Neither carries a design file.
