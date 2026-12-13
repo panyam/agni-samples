@@ -1,0 +1,29 @@
+# The projects, series and revisions a team's agni server would hold, for agni's deploy/team to seed
+# (`make team-seed` in an agni checkout, agni issue 2469). Each line is one revision, and a series'
+# revisions are listed oldest first.
+#
+#   <project title> | <project folder, or -> | <series title> | <design folder>
+#
+# The project folder holds a project.yaml. Seeding copies each design folder out of this checkout,
+# writes `extends: ../project.yaml` into the copy's design.yaml, and pushes the copy, so the design
+# reads under the project's library and is checked under its rule set. Nothing here is changed.
+# Every path is relative to this checkout.
+
+# Antmicro's baseboard at three releases, as one series. Rev 1.1.0 is in boards/, the later two in
+# revisions/, so DV0 @3 diffs against @2 the way a team's next revision diffs against its last.
+Jetson AGX Thor baseboard | team/projects/jetson | DV0 | boards/jetson-agx-thor-baseboard
+Jetson AGX Thor baseboard | team/projects/jetson | DV0 | revisions/jetson-agx-thor-baseboard-1.1.2
+Jetson AGX Thor baseboard | team/projects/jetson | DV0 | revisions/jetson-agx-thor-baseboard-1.1.3
+
+# Smaller KiCad boards, one series each, under one shared project config.
+Open hardware | team/projects/open-hardware | HackRF One | boards/hackrf-one
+Open hardware | team/projects/open-hardware | Glasgow revC3 | boards/glasgow-revC3
+Open hardware | team/projects/open-hardware | Cynthion | boards/cynthion
+Open hardware | team/projects/open-hardware | MNT Reform motherboard | boards/mnt-reform-motherboard30
+Open hardware | team/projects/open-hardware | RoyalBlue54L Feather | boards/royalblue54L-feather
+
+# Boards from Cadence's and Allegro's tools, so the server holds formats other than KiCad. No project
+# config, so they read with agni's defaults.
+Cadence exports | - | Clay R6 | cadence/clay-r6
+Cadence exports | - | Parallella parasdr | cadence/parallella-parasdr
+Cadence exports | - | Parallella-I | allegro/parallella
