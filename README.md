@@ -169,6 +169,8 @@ team keeps beside its boards:
 - `team/corpus` is the team's shared datasheet corpus, which agni's `make team-seed` publishes
   through the datasheet workbench before it pushes a board.  It holds the facts for the Jetson
   baseboard's SiC431 buck regulators, since a part's facts hold on every board that places it.
+  Its `index.yaml` lists the datasheets for the SiC431 and the SiC437, which has no spec yet, so a
+  check names the SiC437's sheet as the one to read.
 - `team/projects/jetson` holds a profile for the baseboard's fan header and a query set the team
   opens at bring-up.
 - `team/projects/open-hardware` maps the columns of the house BOM template, and Glasgow revC3 is
