@@ -59,7 +59,10 @@ while read -r sum board url action extra; do
   cached="$cache/$sum"
   if [ ! -f "$cached" ]; then
     echo "fetch_remote: $board: $url"
-    curl -sSfL --retry 5 --retry-delay 3 --retry-all-errors -o "$tmp/download" "$url" || {
+    # A server that stops sending without closing would hold curl forever. Under 1 KB/s for a minute
+    # is an error, which --retry retries, and a last failure names the URL (panyam/agni#1715).
+    curl -sSfL --retry 5 --retry-delay 3 --retry-all-errors \
+      --connect-timeout 30 --speed-limit 1024 --speed-time 60 -o "$tmp/download" "$url" || {
       echo "fetch_remote: download failed: $url" >&2; exit 1; }
     got=$(shasum -a 256 "$tmp/download" | cut -d' ' -f1)
     if [ "$got" != "$sum" ]; then
