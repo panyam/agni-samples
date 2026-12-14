@@ -5,10 +5,10 @@
 name: jetson
 title: Jetson AGX Thor baseboard
 
-# The project's files, each relative to this file. params/ holds datasheet facts for the board's
-# buck regulators, profiles/ the house's fan header, and queries/ the tables the team opens at
-# bring-up. Push keeps all three in the project's rule set, since they say what to check for.
-params: [params]
+# The project's files, each relative to this file. profiles/ holds the house's fan header and
+# queries/ the tables the team opens at bring-up. Push keeps both in the project's rule set, since
+# they say what to check for. The datasheet facts for the board's parts are in team/corpus, the
+# team's shared corpus, since a part's facts hold on every board that places it.
 profiles: [profiles]
 queries: [queries]
 
