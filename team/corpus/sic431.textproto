@@ -1,6 +1,6 @@
 # SiC431A, Vishay's 24 A synchronous buck regulator, transcribed by hand from its datasheet: SiC431,
 # Document Number 74589, S18-0866-Rev. D, 27-Aug-2018. Facts only, each row citing its page and
-# table. The Jetson baseboard's dcdc sheet makes its rails with seven of them. The A suffix is the
+# table. The Jetson baseboard's dcdc sheet makes its rails with six of them. The A suffix is the
 # ultrasonic version with an internal VDD and VDRV, so its input range is 4.5 V to 24 V.
 mpn: "SIC431AED-T1-GE3"
 manufacturer: "Vishay Siliconix"

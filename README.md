@@ -166,8 +166,11 @@ A team's install reads more than this repo carries yet.  agni's image bundles Ki
 gEDA's symbol libraries, and `make remote` fetches KiCad's 3D models.  The projects carry what a
 team keeps beside its boards:
 
-- `team/projects/jetson` holds datasheet parameters for the baseboard's SiC431 buck regulators, a
-  profile for its fan header, and a query set the team opens at bring-up.
+- `team/corpus` is the team's shared datasheet corpus, which agni's `make team-seed` publishes
+  through the datasheet workbench before it pushes a board.  It holds the facts for the Jetson
+  baseboard's SiC431 buck regulators, since a part's facts hold on every board that places it.
+- `team/projects/jetson` holds a profile for the baseboard's fan header and a query set the team
+  opens at bring-up.
 - `team/projects/open-hardware` maps the columns of the house BOM template, and Glasgow revC3 is
   seeded with a BOM to reconcile against its schematic.
 
