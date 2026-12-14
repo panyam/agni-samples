@@ -242,6 +242,9 @@ $(DIST)/tutorial-board-$(VERSION).tar.gz:
 #
 # Each board's params/ ships here too. Those are the datasheet facts its design.yaml names.
 #
+# A BOM a design.yaml names ships here too (*.csv), since agni fails a read whose declared BOM is
+# missing. rp-micro's was left out of v0.1.23 (agni issue 1715).
+#
 # The design.yaml descriptors ship here and NOT in tutorial-board. A descriptor names the board file
 # as a companion, and agni fails a read when a declared companion is missing. So a descriptor in the
 # schematics-only tarball would break every read of the tutorial board.
@@ -250,7 +253,7 @@ $(DIST)/oracle-corpus-$(VERSION).tar.gz:
 	find boards -type f ! -name '._*' \
 	  \( -name '*.kicad_sch' -o -name '*.kicad_pcb' -o -name '*.kicad_pro' -o -name '*.kicad_dru' \
 	     -o -name '*.kicad_sym' -o -name '*.kicad_mod' -o -name '*-lib-table' \
-	     -o -name 'design.yaml' -o -name '*.textproto' -o -name 'LICENSE' -o -name 'README.md' \) \
+	     -o -name 'design.yaml' -o -name '*.textproto' -o -name '*.csv' -o -name 'LICENSE' -o -name 'README.md' \) \
 	  | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9 > $@
 
 # odb-altium: ODB++ jobs Altium Designer wrote, byte-identical to their publisher's (foxBMS). agni's
