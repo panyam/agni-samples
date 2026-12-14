@@ -43,5 +43,8 @@ jobs:
       - run: make remote
       - run: make verify AGNI="$AGNI"
       - run: make test AGNI="$AGNI"
-      # Every analysis target on Glasgow, so a target whose agni flags change fails here first.
-      - run: make tour AGNI="$AGNI"
+      # Every analysis target on Glasgow, so a target whose agni flags change fails here first. Glasgow
+      # names datasheets:, so an agni without --datasheets skips it (agni issue 2523).
+      - run: |
+          help=$("$AGNI" check --help 2>&1)
+          if grep -q -- '--datasheets' <<<"$help"; then make tour AGNI="$AGNI"; else echo "skip the tour: this agni does not read datasheets:"; fi
