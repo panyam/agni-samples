@@ -45,7 +45,7 @@ checklists:
         items:
           - {id: I1, title: exposed signals have ESD protection, rule: esd-protection}
           - {id: I2, title: every I2C bus has pull-ups, rule: i2c-pull-up}
-          - {id: I3, title: the fan header is complete and clamped against ESD, profile: FAN}
+          - {id: I3, title: the fan header is complete and none of its signals dangles, profile: FAN}
       - name: House style
         items:
           - {id: H1, title: active-low signals use the overbar, rule: jetson/active-low-overbar}

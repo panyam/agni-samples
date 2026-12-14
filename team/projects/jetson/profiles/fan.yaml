@@ -1,8 +1,9 @@
 # The house's four-wire fan header, J15: a supply, a PWM drive and a tachometer. It is ours, under
 # this repo's Apache-2.0. The header's nets end in _5V, and a level translator, U51, carries PWM and
 # the tachometer across to the SoC's FAN_PWM and FAN_TACH. The profile checks the header's side:
-# every signal is there, each one reaches more than one pin, and each one that leaves through the
-# connector meets an ESD clamp.
+# every signal is there, and each one reaches more than one pin. It asks for no ESD clamp, since agni
+# reads none of the header's nets as a signal leaving through a connector yet, so the check would
+# judge nothing.
 name: FAN
 signals:
   - {name: PWM,  suffix: FAN_PWM_5V, anchor: true}
@@ -11,4 +12,3 @@ signals:
 requirements:
   - {type: signal-missing}
   - {type: signal-dangling}
-  - {type: esd}
