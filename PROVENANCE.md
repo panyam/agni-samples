@@ -610,3 +610,9 @@ Ours, under Apache-2.0, not taken from anyone.  `team/team.seed` lists the proje
 revisions agni's `make team-seed` pushes, by their folders in this repo.  `team/projects/jetson`
 adapts agni's `examples/jetson-project` config.  `team/projects/open-hardware` is a generic house
 style.  Neither carries a design file.
+
+| File | Where it came from |
+|---|---|
+| `team/projects/jetson/params/sic431.textproto` | Facts transcribed by hand from Vishay's SiC431 datasheet, Document Number 74589, S18-0866-Rev. D, 27-Aug-2018, each row citing its page and table.  The board's schematic links the datasheet. |
+| `team/projects/jetson/profiles/fan.yaml` | Ours.  It names the fan header's nets as `boards/jetson-agx-thor-baseboard` draws them. |
+| `team/projects/jetson/queries/bring-up.yaml` | Ours. |

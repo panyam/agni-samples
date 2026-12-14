@@ -5,6 +5,13 @@
 name: jetson
 title: Jetson AGX Thor baseboard
 
+# The project's files, each relative to this file. params/ holds datasheet facts for the board's
+# buck regulators, profiles/ the house's fan header, and queries/ the tables the team opens at
+# bring-up. Push keeps all three in the project's rule set, since they say what to check for.
+params: [params]
+profiles: [profiles]
+queries: [queries]
+
 # The built-in vocabulary finds this board's rails named the usual way, such as +3V3 and VCC_IN. It
 # misses rails named for what they feed: the camera supplies, the USB-C ports' VBUS and the fan.
 conventions:
@@ -33,10 +40,12 @@ checklists:
           - {id: P2, title: every rail carries decoupling, rule: decoupling-present}
           - {id: P3, title: the input is protected against reverse polarity, rule: reverse-blocking-absent}
           - {id: P4, title: every rail is probeable during bring-up, rule: test-point-coverage}
+          - {id: P5, title: no part is operated above its absolute-maximum voltage, tag: limit=abs-max}
       - name: Interfaces
         items:
           - {id: I1, title: exposed signals have ESD protection, rule: esd-protection}
           - {id: I2, title: every I2C bus has pull-ups, rule: i2c-pull-up}
+          - {id: I3, title: the fan header is complete and clamped against ESD, profile: FAN}
       - name: House style
         items:
           - {id: H1, title: active-low signals use the overbar, rule: jetson/active-low-overbar}

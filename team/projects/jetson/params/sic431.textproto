@@ -1,0 +1,172 @@
+# SiC431A, Vishay's 24 A synchronous buck regulator, transcribed by hand from its datasheet: SiC431,
+# Document Number 74589, S18-0866-Rev. D, 27-Aug-2018. Facts only, each row citing its page and
+# table. The Jetson baseboard's dcdc sheet makes its rails with seven of them. The A suffix is the
+# ultrasonic version with an internal VDD and VDRV, so its input range is 4.5 V to 24 V.
+mpn: "SIC431AED-T1-GE3"
+manufacturer: "Vishay Siliconix"
+device_class: "regulator"
+
+docs {
+  id: "sic431-rev-d"
+  title: "SiC431 3 V to 24 V Input, 24 A microBUCK DC/DC Converter, Document Number 74589 (S18-0866-Rev. D, 27-Aug-2018)"
+  vendor: "Vishay Siliconix"
+  locator: "74589"
+}
+
+packages {
+  id: "mlp44"
+  name: "PowerPAK MLP44-24L"
+  mpn_suffix: "ED-T1-GE3"
+}
+
+pins {
+  id: "vin"
+  name: "VIN"
+  function: PIN_FUNCTION_POWER_INPUT
+  description: "Input voltage"
+  numbers { package_ref: "mlp44" number: "1" }
+  numbers { package_ref: "mlp44" number: "2" }
+  numbers { package_ref: "mlp44" number: "22" }
+  numbers { package_ref: "mlp44" number: "26" }
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Pin Description" method: "hand" confidence: 1 }
+}
+
+pins {
+  id: "vdrv"
+  name: "VDRV"
+  function: PIN_FUNCTION_POWER_INPUT
+  description: "Supply voltage for internal gate driver"
+  numbers { package_ref: "mlp44" number: "12" }
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Pin Description" method: "hand" confidence: 1 }
+}
+
+pins {
+  id: "vdd"
+  name: "VDD"
+  function: PIN_FUNCTION_POWER_INPUT
+  description: "Supply voltage for internal logic"
+  numbers { package_ref: "mlp44" number: "15" }
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Pin Description" method: "hand" confidence: 1 }
+}
+
+pins {
+  id: "vout"
+  name: "VOUT"
+  function: PIN_FUNCTION_INPUT
+  description: "Output voltage sense pin"
+  numbers { package_ref: "mlp44" number: "18" }
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Pin Description" method: "hand" confidence: 1 }
+}
+
+pins {
+  id: "en"
+  name: "EN"
+  function: PIN_FUNCTION_INPUT
+  description: "Enable pin"
+  numbers { package_ref: "mlp44" number: "19" }
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Pin Description" method: "hand" confidence: 1 }
+}
+
+pins {
+  id: "pgood"
+  name: "PGOOD"
+  function: PIN_FUNCTION_OUTPUT
+  description: "Power good signal output; open drain"
+  numbers { package_ref: "mlp44" number: "14" }
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Pin Description" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Input voltage, VIN"
+  symbol: "VIN"
+  limit_kind: LIMIT_KIND_ABSOLUTE_MAX
+  value { min: -0.3 max: 25 }
+  unit: "V"
+  conditions { symbol: "TA" eq: 25 unit: "C" raw: "TA = 25 °C, reference to PGND" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  pin_refs: "vin"
+  prov { doc_ref: "sic431-rev-d" page: 3 table_or_figure: "Absolute Maximum Ratings" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Output voltage sense, VOUT"
+  symbol: "VOUT"
+  limit_kind: LIMIT_KIND_ABSOLUTE_MAX
+  value { min: -0.3 max: 22 }
+  unit: "V"
+  conditions { symbol: "TA" eq: 25 unit: "C" raw: "TA = 25 °C, reference to PGND" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  pin_refs: "vout"
+  prov { doc_ref: "sic431-rev-d" page: 3 table_or_figure: "Absolute Maximum Ratings" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Logic and gate driver supply, VDD / VDRV"
+  symbol: "VDD"
+  limit_kind: LIMIT_KIND_ABSOLUTE_MAX
+  value { min: -0.3 max: 6 }
+  unit: "V"
+  conditions { symbol: "TA" eq: 25 unit: "C" raw: "TA = 25 °C, reference to PGND" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  pin_refs: "vdd"
+  pin_refs: "vdrv"
+  prov { doc_ref: "sic431-rev-d" page: 3 table_or_figure: "Absolute Maximum Ratings" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Enable, EN"
+  symbol: "EN"
+  limit_kind: LIMIT_KIND_ABSOLUTE_MAX
+  value { min: -0.3 max: 25 }
+  unit: "V"
+  conditions { symbol: "TA" eq: 25 unit: "C" raw: "TA = 25 °C, reference to AGND" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  pin_refs: "en"
+  prov { doc_ref: "sic431-rev-d" page: 3 table_or_figure: "Absolute Maximum Ratings" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "All other pins"
+  symbol: "VPIN"
+  limit_kind: LIMIT_KIND_ABSOLUTE_MAX
+  value { min: -0.3 max: 6 }
+  unit: "V"
+  conditions { symbol: "TA" eq: 25 unit: "C" raw: "TA = 25 °C, reference to AGND" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  pin_refs: "pgood"
+  prov { doc_ref: "sic431-rev-d" page: 3 table_or_figure: "Absolute Maximum Ratings" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Input voltage, VIN (SiC431A, SiC431B)"
+  symbol: "VIN"
+  limit_kind: LIMIT_KIND_RECOMMENDED_OPERATING
+  value { min: 4.5 max: 24 }
+  unit: "V"
+  conditions { raw: "all voltages referenced to AGND, PGND = 0 V" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  applies_to: "SiC431A"
+  pin_refs: "vin"
+  prov { doc_ref: "sic431-rev-d" page: 3 table_or_figure: "Recommended Operating Conditions" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Feedback voltage"
+  symbol: "VFB"
+  limit_kind: LIMIT_KIND_CHARACTERISTIC
+  value { min: 0.594 typ: 0.6 max: 0.606 }
+  unit: "V"
+  conditions { raw: "VIN = 12 V, VEN = 5 V, TJ = -40 °C to +125 °C" }
+  condition_coverage: CONDITION_COVERAGE_COMPLETE
+  prov { doc_ref: "sic431-rev-d" page: 4 table_or_figure: "Electrical Specifications" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Maximum continuous output current"
+  symbol: "IOUT"
+  limit_kind: LIMIT_KIND_RECOMMENDED_OPERATING
+  value { max: 24 }
+  unit: "A"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "sic431-rev-d" page: 2 table_or_figure: "Ordering Information" method: "hand" confidence: 1 }
+}
