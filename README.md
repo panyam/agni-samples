@@ -20,10 +20,11 @@ They live in their own repo, so the engine repo keeps a single licence and these
 | `glasgow-revC3` | 257 | 3 | 0BSD |
 | `cynthion` | 348 | 17 | CERN-OHL-P |
 | `mnt-reform-motherboard30` | 529 | 13 | CERN-OHL-S |
+| `rp-micro` | 42 | 1 | CERN-OHL-P |
 
 ODB++ jobs sit apart, under `odb/` (see `PROVENANCE.md`).  Altium Designer wrote foxBMS's five
 boards (CC-BY-4.0).  Allegro's tools wrote three more boards (CERN-OHL-S, CC-BY-4.0, OCP permissive).
-kicad-cli exported each KiCad board above.
+kicad-cli exported each KiCad board above but `rp-micro`.
 
 `cadence/` holds Cadence's other exports, and each has a `design.yaml`.  Allegro wrote the Parallella
 parasdr to IPC-2581 and ODB++X (CC BY-SA 3.0 US), and its Allegro 16.6 board sits beside them.

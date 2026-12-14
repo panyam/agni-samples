@@ -1,0 +1,12 @@
+# Added by agni, not part of the upstream design (see PROVENANCE.md). It names the file analysis
+# reads, the file that holds the same board's copper, and the upstream BOM, whose Comment column
+# carries each part's number.
+name: rp-micro
+title: RP Micro
+entry: rp-micro.kicad_sch
+companions:
+  - rp-micro.kicad_pcb
+bom: rp-micro_bom.csv
+bom_mapping:
+  ref_des_column: Designator
+  mpn_column: Comment

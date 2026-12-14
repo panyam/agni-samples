@@ -99,6 +99,22 @@ KiCad 8 format (`20231120`). 13 sheets, 529 components, 681 nets as KiCad 10 res
 "MNT" and "MNT Reform" marks are MNT Research's trademarks, and CERN-OHL-S doesn't license them. The
 trademark terms permit redistributing the files unmodified, and this repo does only that.
 
+## rp-micro
+
+| | |
+|---|---|
+| Upstream | RP Micro, a Pro Micro-sized RP2040 board, by siderakb |
+| Source | [siderakb/rp-micro](https://github.com/siderakb/rp-micro), `hardware/`, `PCBA/rp-micro_bom.csv`, `LICENSE` and `README.md`, commit `a7baf360`. `hardware/` and `PCBA/` are flattened into the board's folder, as every board here keeps its KiCad project at its root |
+| Licence | CERN-OHL-P v2, permissive (`boards/rp-micro/LICENSE`) |
+| Taken | 2026-12-13 |
+| Modifications | **None** to any file's bytes.  Each git blob hash matches upstream's at that commit. |
+| Not included | `bom/ibom.html`, `PCBA/rp-micro_cpl.csv`, `.kicad_prl`, the FreeCAD and STEP models under `hardware/rp-micro.pretty/3d-models/`, `.github/`, `changelog.md` |
+| Added | `design.yaml`, agni's descriptor (Apache-2.0). It reads the upstream BOM, whose `Comment` column carries each part's number, so U1 joins as `RP2040` |
+
+KiCad 6 format (`20211123`). One sheet, 42 components, 62 nets as agni reads them. The upstream BOM
+orders C7 and C13, which the schematic does not place, and agni's `bom-line-not-on-board` reports
+both.
+
 ## ODB++ jobs (`odb/`)
 
 ### foxBMS boards, written by Altium Designer (`odb/altium/foxbms/`)
