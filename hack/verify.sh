@@ -116,7 +116,22 @@ $(find remote -name '*.brd' ! -name '._*' ! -path 'remote/beaglebone-revc2/*' ! 
   natives=$(printf '%s\n' "$natives" | sed '/^$/d' | sort)
   uris=$(for p in $designs $jobs $natives; do echo "mount://$p"; done
          for p in $house_designs; do echo "mount://house/${p#"$house"/}"; done)
+  # A design.yaml naming datasheets: reads only with an agni that has --datasheets (agni issue 2523).
+  # An older one decodes the key as unknown, so the design is left out of its reads, and every agni
+  # with --datasheets reads it. A release pins the samples it was built against, so an older agni
+  # never meets this tree.
+  help=$("$AGNI" check --help 2>&1)
+  datasheets=0
+  grep -q -- '--datasheets' <<<"$help" && datasheets=1
   for uri in $uris; do
+    case $uri in
+      mount://house/*) descriptor="$house/${uri#mount://house/}/design.yaml" ;;
+      *) descriptor="${uri#mount://}/design.yaml" ;;
+    esac
+    if [ "$datasheets" = 0 ] && [ -f "$descriptor" ] && grep -q '^datasheets:' "$descriptor"; then
+      echo "skip $uri: it names datasheets, which $("$AGNI" version | head -1) does not read (agni issue 2523)"
+      continue
+    fi
     if ! out=$("$AGNI" stats ${mounts[@]+"${mounts[@]}"} "$uri" 2>&1); then
       bad "$uri does not read: $(why "$out")"
       continue
