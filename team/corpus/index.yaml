@@ -1,0 +1,31 @@
+# The team corpus's listing: which datasheet covers which part, one row per document, in the shape
+# the corpus tooling writes (agni issue 2516). It holds document metadata alone, which the vendor
+# publishes. The PDFs are not here, so a server names each row's source_url as the sheet to open.
+#
+# A part matches a row by one of its variants, the ordering codes a BOM carries. The SiC431 has a
+# published spec beside this file. The SiC437 has none, so a check over the Jetson baseboard 1.1.3,
+# which places it, reports its values as waiting for a person, naming this sheet.
+version: 1
+documents:
+  - pdf: vishay/sic431.pdf
+    vendor: vishay
+    kind: datasheet
+    doc_number: "74589"
+    revised: 27-Aug-2018
+    title: SiC431 3 V to 24 V Input, 24 A microBUCK DC/DC Converter
+    has_electrical: true
+    source_url: https://www.vishay.com/docs/74589/sic431.pdf
+    access: public
+    covers: [SiC431]
+    variants: [SIC431AED-T1-GE3]
+  - pdf: vishay/sic437.pdf
+    vendor: vishay
+    kind: datasheet
+    doc_number: "75921"
+    revised: 27-Aug-2020
+    title: SiC437, SiC438 microBUCK synchronous buck regulators
+    has_electrical: true
+    source_url: https://www.vishay.com/docs/75921/sic437.pdf
+    access: public
+    covers: [SiC437, SiC438]
+    variants: [SIC437AED-T1-GE3]

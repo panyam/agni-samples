@@ -652,6 +652,7 @@ style.  Neither carries a design file.
 | File | Where it came from |
 |---|---|
 | `team/corpus/sic431.textproto` | Facts transcribed by hand from Vishay's SiC431 datasheet, Document Number 74589, S18-0866-Rev. D, 27-Aug-2018, each row citing its page and table.  The board's schematic links the datasheet. |
+| `team/corpus/index.yaml` | The listing of Vishay's SiC431 and SiC437 datasheets, Document Numbers 74589 and 75921: their numbers, revision dates, titles, ordering codes and download URLs, as Vishay publishes them at vishay.com.  It holds no PDF. |
 | `team/projects/jetson/profiles/fan.yaml` | Ours.  It names the fan header's nets as `boards/jetson-agx-thor-baseboard` draws them. |
 | `team/projects/jetson/queries/bring-up.yaml` | Ours. |
 | `team/overlay/boards/glasgow-revC3/bom.csv` | Exported from `boards/glasgow-revC3/glasgow.kicad_sch` with KiCad 10.0.6's `kicad-cli sch export bom`, grouped by MPN, with DNP parts left out and the columns renamed to the house template.  It carries the schematic's `MPN` and `Mfg` fields, so it falls under Glasgow's 0BSD. |
