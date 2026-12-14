@@ -1,0 +1,15 @@
+# The tables a team opens when a new revision comes back from assembly. It is ours, under this repo's
+# Apache-2.0. The viewer lists the set under the design's queries, and the CLI runs it with
+#
+#   agni query <design> --set queries/bring-up.yaml --format markdown
+title: Bring-up
+queries:
+  - name: Rails
+    description: Every net the project's conventions name a rail, with its fan-out.
+    query: net.rail(?net), net.pin_count(?net, ?fanout) => ?net, ?fanout
+  - name: Rails with no test point
+    description: The rails a probe cannot reach during bring-up.
+    query: net.rail(?net), not net.has_test_point(?net) => ?net
+  - name: Test points
+    description: Each test point and the net it probes, for the bring-up sheet.
+    query: component.class(?tp, "test_point"), pin.net(?tp, ?pin, ?net) => ?tp, ?net

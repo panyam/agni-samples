@@ -163,12 +163,20 @@ the seed names.  Each one becomes a library, how to read its boards, and a rule 
 them for.  They are ours, under Apache-2.0.
 
 A team's install reads more than this repo carries yet.  agni's image bundles KiCad's, xschem's and
-gEDA's symbol libraries, and `make remote` fetches KiCad's 3D models.  Still missing here:
+gEDA's symbol libraries, and `make remote` fetches KiCad's 3D models.  The projects carry what a
+team keeps beside its boards:
 
-- a part library with a BOM mapping, as a team keeps for its approved parts
-- datasheet parameters and interface profiles in a project, rather than only in agni's examples
-- a query set a project names
-- a series whose revisions came from Altium or Allegro rather than KiCad
+- `team/projects/jetson` holds datasheet parameters for the baseboard's SiC431 buck regulators, a
+  profile for its fan header, and a query set the team opens at bring-up.
+- `team/projects/open-hardware` maps the columns of the house BOM template, and Glasgow revC3 is
+  seeded with a BOM to reconcile against its schematic.
+
+`team/overlay/` holds files seeding adds to a design folder's copy, such as Glasgow's BOM.  Each
+file in `team/overlay/<design folder>/` is copied in, and an overlay `design.yaml` is appended to
+the copy's own.
+
+Still missing here is a series whose revisions came from Altium or Allegro rather than KiCad.  No
+board in this repo has two public revisions in those formats yet.
 
 ## Using these from the engine
 
