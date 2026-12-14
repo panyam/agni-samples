@@ -4,6 +4,15 @@
 name: open-hardware
 title: Open hardware
 
+# Which columns of the house's BOM template hold what. A design names its own BOM file with bom: in
+# its design.yaml, and its check reconciles that BOM against the schematic. Push keeps the mapping in
+# the project's library, since it says how to read a design's files.
+bom_mapping:
+  ref_des_column: Ref Des
+  mpn_column: Manufacturer PN
+  manufacturer_column: Manufacturer
+  quantity_column: Qty
+
 conventions:
   name: open-hardware
   rules:

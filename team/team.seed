@@ -7,6 +7,8 @@
 # The project folder holds a project.yaml. Seeding copies each design folder out of this checkout,
 # writes `extends: ../project.yaml` into the copy's design.yaml, and pushes the copy, so the design
 # reads under the project's library and is checked under its rule set. Nothing here is changed.
+# When team/overlay/<design folder>/ exists, seeding copies its files into the copy too, and appends
+# an overlay design.yaml to the copy's own, as Glasgow revC3's BOM is added.
 # Every path is relative to this checkout.
 
 # Antmicro's baseboard at three releases, as one series. Rev 1.1.0 is in boards/, the later two in
