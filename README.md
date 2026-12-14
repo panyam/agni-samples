@@ -20,10 +20,12 @@ They live in their own repo, so the engine repo keeps a single licence and these
 | `glasgow-revC3` | 257 | 3 | 0BSD |
 | `cynthion` | 348 | 17 | CERN-OHL-P |
 | `mnt-reform-motherboard30` | 529 | 13 | CERN-OHL-S |
+| `rp-micro` | 42 | 1 | CERN-OHL-P |
 
 ODB++ jobs sit apart, under `odb/` (see `PROVENANCE.md`).  Altium Designer wrote foxBMS's five
 boards (CC-BY-4.0).  Allegro's tools wrote three more boards (CERN-OHL-S, CC-BY-4.0, OCP permissive).
-kicad-cli exported each KiCad board above.
+kicad-cli exported each KiCad board above but `rp-micro`.  The RP2040 datasheet `rp-micro` needs is
+fetched, never shipped (`remote/datasheets.pin`).
 
 `cadence/` holds Cadence's other exports, and each has a `design.yaml`.  Allegro wrote the Parallella
 parasdr to IPC-2581 and ODB++X (CC BY-SA 3.0 US), and its Allegro 16.6 board sits beside them.
@@ -64,8 +66,9 @@ when you answer y.
 `cadence/`, `allegro/`, `altium/`, `remote/` and `house/`, so `agni check mount://boards/hackrf-one` works at the
 root with no flags.
 Run it from the root.  agni finds `agni.yaml` from a subfolder too, but then reads its paths against
-the folder you're in.  You need agni v0.6.0 or later, the first release that reads OrCAD Capture
-designs, which Clay R6 is read from.  CI reads every design with v0.6.0 and with the latest release,
+the folder you're in.  You need agni v0.15.6 or later, the first release that reads a design's
+bill of materials, which `rp-micro` joins its parts through.  CI reads every design with v0.15.6 and
+with the latest release,
 v0.18.2.  agni opens the seven binary `.PcbDoc` boards and five of the eleven Allegro `.brd` boards,
 counting the two under `cadence/`.  BeaglePlay (Allegro 17.4), BeagleV-Fire (17.5), pc069, SLUGS v2,
 Parallella-I and the ADALM1000 were saved by releases agni does not read yet (agni issue 1355), and

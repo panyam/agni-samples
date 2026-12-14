@@ -1,0 +1,14 @@
+# Datasheets for parts on the boards under boards/, fetched from their publishers and never
+# committed here (PROVENANCE.md, "Datasheets fetched from their publishers"). A running agnids reads
+# them as a test bed, and a team manages its own PDFs the same way. `make remote` runs
+#   hack/fetch_remote.sh remote/datasheets.pin remote/datasheets
+# and each file lands in remote/datasheets/<part>/ under its own name.
+#
+# Each URL names one revision, so the sha256 holds. A publisher that reissues a revision at the same
+# URL fails the fetch rather than handing a test a document nobody checked.
+#
+# <sha256>  <part>  <url of one revision>
+
+# RP2040 datasheet, Raspberry Pi Ltd, RP-008371-DS-2 (build 4c5ccacb2c2f, 19 November 2026).
+# CC BY-ND 4.0. For boards/rp-micro/'s U1 (agni issue 1715).
+a4c31537d6052d2b83a12c0d550b1e0a172ca12a342d3dee40d8d03416028b4d  rp2040  https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf
