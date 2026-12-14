@@ -103,7 +103,8 @@ READ_AGNI = $(if $(or $(AGNI_SRC),$(filter command% environment%,$(origin AGNI))
 
 # The boards remote/remote.pin names, fetched from their publishers' repos into remote/ through a
 # cache in ~/.cache/agni/samples, so each is downloaded once per machine. Every other remote/<name>.pin
-# names 3D models, such as KiCad's or Antmicro's, and they come the same way, into remote/<name>/. remote-clean lists cache
+# names 3D models, such as KiCad's or Antmicro's, or datasheets (remote/datasheets.pin), and they come
+# the same way, into remote/<name>/. remote-clean lists cache
 # files unused for 30 days and deletes them only when you answer y.
 remote:
 	@hack/fetch_remote.sh

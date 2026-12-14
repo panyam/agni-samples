@@ -111,7 +111,8 @@ trademark terms permit redistributing the files unmodified, and this repo does o
 | Not included | `bom/ibom.html`, `PCBA/rp-micro_cpl.csv`, `.kicad_prl`, the FreeCAD and STEP models under `hardware/rp-micro.pretty/3d-models/`, `.github/`, `changelog.md` |
 | Added | `design.yaml`, agni's descriptor (Apache-2.0). It reads the upstream BOM, whose `Comment` column carries each part's number, so U1 joins as `RP2040` |
 
-KiCad 6 format (`20211123`). One sheet, 42 components, 62 nets as agni reads them. The upstream BOM
+KiCad 6 format (`20211123`). One sheet, 42 components, 62 nets as agni reads them. The RP2040's
+datasheet is fetched, never shipped ("Datasheets fetched from their publishers"). The upstream BOM
 orders C7 and C13, which the schematic does not place, and agni's `bom-line-not-on-board` reports
 both.
 
@@ -554,6 +555,27 @@ named `.step` (agni issue 1687). 48 of Jetson's 67 model names have one, coverin
 parts. The pin takes Antmicro's LOD2 version of each, with about a third of the triangles, since agni
 draws them in its stack view (agni issue 1652). Each LOD2 extent is within 0.04 mm of the full model's.
 The licence would let this repo ship them. They are fetched instead, because they come to about 16 MB.
+
+## Datasheets fetched from their publishers (`remote/datasheets/`)
+
+A datasheet is never committed here. `remote/datasheets.pin` names each one by the URL of one
+revision and its sha256, and `make remote` downloads it into `remote/datasheets/<part>/`, through the
+same cache the remote boards use. A running agnids reads them as a test bed (agni issue 1715). A team
+keeps its own PDFs the same way, outside any repo.
+
+### RP2040 (`remote/datasheets/rp2040/`)
+
+| | |
+|---|---|
+| Publisher | Raspberry Pi Ltd |
+| Document | RP2040 Datasheet, RP-008371-DS-2, build version `4c5ccacb2c2f`, build date 19 November 2026 |
+| Source | `https://pip-assets.raspberrypi.com/categories/814-rp2040/documents/RP-008371-DS-2-rp2040-datasheet.pdf` |
+| Licence | CC BY-ND 4.0, as the document's colophon states ("©︎ 2022-2026 Raspberry Pi Ltd") |
+| For | `boards/rp-micro/` U1 |
+
+CC BY-ND allows sharing the document unchanged with attribution, so a mirror could stand in if the
+URL ever stops serving this revision. Nothing here changes it or ships it. A doc-IR derived from it
+stays in the agnids work folder that derived it.
 
 ## Later revisions (`revisions/`)
 

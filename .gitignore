@@ -14,6 +14,7 @@ reports/
 
 # Boards fetched from their publishers' own repos (remote/remote.pin) are never committed, since
 # nothing grants this repo the right to redistribute them. 3D models (remote/kicad-models.pin,
-# remote/antmicro-models.pin) are fetched the same way. Only the pin files are tracked.
+# remote/antmicro-models.pin) and datasheets (remote/datasheets.pin) are fetched the same way. Only
+# the pin files are tracked.
 remote/*
 !remote/*.pin

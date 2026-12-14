@@ -1,6 +1,7 @@
 # Added by agni, not part of the upstream design (see PROVENANCE.md). It names the file analysis
 # reads, the file that holds the same board's copper, and the upstream BOM, whose Comment column
-# carries each part's number.
+# carries each part's number. The RP2040's datasheet is fetched, never shipped: remote/datasheets.pin
+# names it by URL and sha256 (agni issue 1715).
 name: rp-micro
 title: RP Micro
 entry: rp-micro.kicad_sch
