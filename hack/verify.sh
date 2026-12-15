@@ -67,7 +67,8 @@ for b in $pinned; do
 done
 if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   while IFS= read -r f; do
-    case $f in remote/*.pin) ;; *) bad "$f is tracked, and remote/ boards are fetched, never shipped (remote/remote.pin)" ;; esac
+    # A pin, or the licence note a release tarball of its files carries (remote/kicad-models.LICENSE.md).
+    case $f in remote/*.pin | remote/*.LICENSE.md) ;; *) bad "$f is tracked, and remote/ boards are fetched, never shipped (remote/remote.pin)" ;; esac
   done < <(git ls-files -- remote)
 fi
 
