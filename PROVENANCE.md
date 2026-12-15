@@ -652,6 +652,7 @@ style.  Neither carries a design file.
 | File | Where it came from |
 |---|---|
 | `team/corpus/sic431.textproto` | Facts transcribed by hand from Vishay's SiC431 datasheet, Document Number 74589, S18-0866-Rev. D, 27-Aug-2018, each row citing its page and table.  The board's schematic links the datasheet. |
+| `team/corpus/nts0102gt.textproto`, `team/corpus/nts0104bq.textproto` | Copied from agni's `examples/jetson-project/params`, where they are Apache-2.0: facts transcribed by hand from NXP's NTS0102 (Rev. 4, 23 January 2013) and NTS0104 (Rev. 3, 3 January 2012) datasheets, each row citing its page and table. |
 | `team/corpus/index.yaml` | The listing of Vishay's SiC431 and SiC437 datasheets, Document Numbers 74589 and 75921: their numbers, revision dates, titles, ordering codes and download URLs, as Vishay publishes them at vishay.com.  It holds no PDF. |
 | `team/projects/jetson/profiles/fan.yaml` | Ours.  It names the fan header's nets as `boards/jetson-agx-thor-baseboard` draws them. |
 | `team/projects/jetson/queries/bring-up.yaml` | Ours. |
