@@ -302,6 +302,16 @@ $(DIST)/remote-boards-$(VERSION).tar.gz:
 	@mkdir -p $(DIST)
 	git ls-files remote | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9 > $@
 
+# kicad-models: KiCad's 3D models that the KiCad boards name, fetched by remote/kicad-models.pin, with
+# hack/fetch_remote.sh's stamps and the licence. KiCad's library is CC-BY-SA 4.0, which lets this ship
+# them with attribution. agni's docs build fetched the 132 files from gitlab.com one at a time and was
+# rate-limited (agni issue 2625), so a release carries them in one download.
+$(DIST)/kicad-models-$(VERSION).tar.gz:
+	@mkdir -p $(DIST)
+	hack/fetch_remote.sh remote/kicad-models.pin remote/kicad-models
+	{ echo remote/kicad-models.LICENSE.md; find remote/kicad-models -type f ! -name '._*'; } \
+	  | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9 > $@
+
 # revisions: later revisions of the boards above, both views each, for comparing two revisions in
 # agni. Each is about the size of its board's oracle-corpus entry, so it ships apart and only a
 # demo or a revision example fetches it.
@@ -325,7 +335,8 @@ dist: $(DIST)/tutorial-board-$(VERSION).tar.gz $(DIST)/oracle-corpus-$(VERSION).
       $(DIST)/odb-altium-$(VERSION).tar.gz $(DIST)/odb-kicad-$(VERSION).tar.gz \
       $(DIST)/allegro-$(VERSION).tar.gz $(DIST)/allegro-boards-$(VERSION).tar.gz \
       $(DIST)/cadence-exports-$(VERSION).tar.gz $(DIST)/altium-$(VERSION).tar.gz \
-      $(DIST)/remote-boards-$(VERSION).tar.gz $(DIST)/revisions-$(VERSION).tar.gz
+      $(DIST)/remote-boards-$(VERSION).tar.gz $(DIST)/revisions-$(VERSION).tar.gz \
+      $(DIST)/kicad-models-$(VERSION).tar.gz
 	@cd $(DIST) && shasum -a 256 *-$(VERSION).tar.gz > SHA256SUMS
 	@echo
 	@echo "built $(VERSION):"

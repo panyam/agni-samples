@@ -205,6 +205,7 @@ Tarballs are built per purpose, so a job downloads only what it needs:
 | `allegro` | the BeagleBone AI's Allegro `.brd`, with the extract Allegro wrote from the same board |
 | `cadence-exports` | ODB++ jobs Allegro's tools wrote (`odb/allegro/`), and the IPC-2581 and EDIF exports under `cadence/` |
 | `remote-boards` | the pin files under `remote/` alone, from which the engine fetches the `remote/` boards from their publishers, and KiCad's and Antmicro's 3D models from theirs |
+| `kicad-models` | KiCad's 3D models the KiCad boards name, as `remote/kicad-models.pin` fetches them, with the CC-BY-SA licence, so the engine needs no request to gitlab.com |
 | `revisions` | later revisions of the boards above, both views each, for comparing two revisions.  Only a demo or a revision example fetches it |
 | `allegro-boards` | nine more Allegro `.brd` boards: six with the Gerbers, drill files, netlists, placement reports and OrCAD schematics their publishers released beside them, and three whose export is in `cadence-exports` |
 

@@ -530,8 +530,10 @@ extract, ODB++ job and netlist are this board's second views.
 | Fetched | the STEP models that Cynthion, Glasgow and MNT Reform name and KiCad 10's library still has, and the `.wrl` mesh beside each from tag `9.0.0`, commit `d5db5cea` |
 
 The KiCad boards above name each part's 3D model, and agni takes the part's height from it (agni
-issue 1652). The licence would let this repo ship them, with attribution and under the same licence.
-They are fetched instead, like the boards above, so the repo stays one licence lighter. Each file
+issue 1652). The repo tracks only their pin, and `make remote` fetches them. A release also ships
+them, as the `kicad-models` tarball with `remote/kicad-models.LICENSE.md`, since the licence allows
+it with attribution and under the same licence. agni's docs build fetched them one file at a time from
+gitlab.com and was rate-limited (agni issue 2625). Each file
 hashes the same as KiCad 10.0.6's installed library. KiCad 10 ships STEP only, so each model's `.wrl`
 mesh comes from KiCad 9.0.0. agni draws those meshes in its stack view (agni issue 1652).
 
