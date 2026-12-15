@@ -24,3 +24,9 @@ intent:
     J15: {exposure: internal}   # fan
     J4:  {exposure: internal}   # Tag-Connect debug pads, used in manufacturing
     J20: {exposure: internal}   # Tag-Connect debug pads
+
+  # The board's DC input. VCC_IN names no voltage, so agni can't judge the parts on it until it is
+  # declared. The README powers the board from 24 VDC through the Mini-Fit power entry, and the power
+  # sheet labels the input 24VDC. VCC, behind the input selector, is left undeclared.
+  nets:
+    VCC_IN: {nominal: 24}
