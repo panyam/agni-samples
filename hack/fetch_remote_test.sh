@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# The twin of panyam/agni's hack/fetch_remote_test.sh. Keep the two the same apart from
+# the default paths, so a board fetches the same way in both checkouts (agni issue 1446).
 # Checks hack/fetch_remote.sh and hack/clean_remote.sh against a local upstream served by file://
 # URLs, so it needs no network.
 set -uo pipefail
@@ -45,10 +47,22 @@ else
 fi
 mv "$work/upstream-gone" "$up"
 
+# A folder a samples tarball filled, stamps included, needs nothing from upstream or the cache, as
+# the kicad-models tarball delivers KiCad's models (agni issue 2625).
+cp -R "$dest" "$work/remote-shipped"
+mv "$up" "$work/upstream-gone"
+if AGNI_SAMPLES_CACHE="$work/empty-cache" "$fetch" "$pin" "$work/remote-shipped" >/dev/null 2>&1 \
+   && [ -f "$work/remote-shipped/gadget/gadget.brd" ] && [ ! -e "$work/empty-cache/$(sum "$work/upstream-gone/gadget.brd")" ]; then
+  ok "a file a tarball placed with its stamp is not downloaded"
+else
+  fail "a fetch over a placed folder went upstream or failed"
+fi
+mv "$work/upstream-gone" "$up"
+
 bad="$work/bad.pin"
 printf '%s  gadget  file://%s/gadget.brd\n' "$(printf '0%.0s' {1..64})" "$up" > "$bad"
 out=$("$fetch" "$bad" "$work/remote3" 2>&1)
-if [ $? -ne 0 ] && printf '%s' "$out" | grep -q 'CHECKSUM MISMATCH'; then
+if [ $? -ne 0 ] && grep -q 'CHECKSUM MISMATCH' <<<"$out"; then
   ok "a checksum that does not match fails"
 else
   fail "a wrong checksum did not fail the fetch"
@@ -64,13 +78,13 @@ fi
 old=$(sum "$up/gadget.brd")
 touch -t 202001010000 "$AGNI_SAMPLES_CACHE/$old"
 out=$("$clean" < /dev/null 2>&1)
-if printf '%s' "$out" | grep -q "$old" && [ -f "$AGNI_SAMPLES_CACHE/$old" ] && printf '%s' "$out" | grep -q 'nothing was deleted'; then
+if grep -q "$old" <<<"$out" && [ -f "$AGNI_SAMPLES_CACHE/$old" ] && grep -q 'nothing was deleted' <<<"$out"; then
   ok "an old cache entry is listed and kept when nobody answers"
 else
   fail "clean_remote without a terminal did not list and keep the old entry"
   printf '%s\n' "$out" | sed 's/^/    /'
 fi
-if ! printf '%s' "$out" | grep -q "$(sum "$up/mfg.zip")"; then
+if ! grep -q "$(sum "$up/mfg.zip")" <<<"$out"; then
   ok "a recently used cache entry is not listed"
 else
   fail "clean_remote listed an entry used today"

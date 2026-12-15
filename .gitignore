@@ -18,3 +18,4 @@ reports/
 # the pin files are tracked.
 remote/*
 !remote/*.pin
+!remote/*.LICENSE.md
