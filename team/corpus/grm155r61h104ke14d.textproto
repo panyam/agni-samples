@@ -1,0 +1,44 @@
+# Murata's GRM155R61H104KE14D, the Jetson baseboard's 100 nF 0402 capacitor, transcribed by hand from
+# Murata's reference sheet GRM155R61H104KE14-01A, page 2's Rated Value table. The baseboard places it
+# 221 times. The project approves Samsung's CL05B104KB5NNNC as its alternate (agni issue 2639), so a
+# check judges each placement against both makers' entries.
+mpn: "GRM155R61H104KE14D"
+manufacturer: "Murata"
+device_class: "capacitor"
+
+docs {
+  id: "grm155r61h104ke14-01a"
+  title: "GRM155R61H104KE14-01A Reference Sheet, catalog as of Jun.16,2026"
+  vendor: "Murata"
+  locator: "https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD"
+}
+
+parameters {
+  name: "Rated Voltage"
+  symbol: "VDC"
+  limit_kind: LIMIT_KIND_RECOMMENDED_OPERATING
+  value { max: 50 }
+  unit: "V"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "grm155r61h104ke14-01a" page: 2 table_or_figure: "Rated Value" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Capacitance"
+  symbol: "C"
+  limit_kind: LIMIT_KIND_CHARACTERISTIC
+  value { min: 90 typ: 100 max: 110 }
+  unit: "nF"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "grm155r61h104ke14-01a" page: 2 table_or_figure: "Rated Value (0.1μF, +/-10%)" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Operating Temp. Range"
+  symbol: "TA"
+  limit_kind: LIMIT_KIND_RECOMMENDED_OPERATING
+  value { min: -55 max: 85 }
+  unit: "C"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "grm155r61h104ke14-01a" page: 2 table_or_figure: "Rated Value (X5R)" method: "hand" confidence: 1 }
+}
