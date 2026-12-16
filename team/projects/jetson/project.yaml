@@ -14,6 +14,15 @@ queries: [queries]
 
 # The built-in vocabulary finds this board's rails named the usual way, such as +3V3 and VCC_IN. It
 # misses rails named for what they feed: the camera supplies, the USB-C ports' VBUS and the fan.
+# The board's 100 nF capacitor has an approved alternate (agni issue 2639). The baseboard's BOM names
+# no team part number, so the approved part takes Murata's number, which the placements carry, and a
+# check judges each of them against both makers' entries in team/corpus.
+approved_parts:
+  - part_number: GRM155R61H104KE14D
+    sources:
+      - {mpn: GRM155R61H104KE14D, manufacturer: Murata}
+      - {mpn: CL05B104KB5NNNC, manufacturer: Samsung Electro-Mechanics}
+
 conventions:
   name: jetson
   lexicon:
