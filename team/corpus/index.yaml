@@ -29,3 +29,24 @@ documents:
     access: public
     covers: [SiC437, SiC438]
     variants: [SIC437AED-T1-GE3]
+  - pdf: murata/grm155r61h104ke14-01a.pdf
+    vendor: murata
+    kind: datasheet
+    doc_number: GRM155R61H104KE14-01A
+    revised: 16-Jun-2026
+    title: Chip Multilayer Ceramic Capacitors for Consumer Electronics & Industrial Equipment, GRM155R61H104KE14
+    has_electrical: true
+    source_url: https://pim.murata.com/asset/pim4/ceramicCapacitorSMD/GRM155R61H104KE14-01A-EN_PDF_CERAMICCAPACITORSMD
+    access: public
+    covers: [GRM155R61H104KE14]
+    variants: [GRM155R61H104KE14D]
+  - pdf: samsung/cl05b104kb5nnnc.pdf
+    vendor: samsung
+    kind: datasheet
+    published: 11-Apr-2024
+    title: SPECIFICATION (Reference Sheet) CL05B104KB5NNNC
+    has_electrical: true
+    source_url: https://product.samsungsem.com/mlcc/CL05B104KB5NNN.do
+    access: public
+    covers: [CL05B104KB5NNN]
+    variants: [CL05B104KB5NNNC]

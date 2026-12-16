@@ -655,7 +655,9 @@ style.  Neither carries a design file.
 |---|---|
 | `team/corpus/sic431.textproto` | Facts transcribed by hand from Vishay's SiC431 datasheet, Document Number 74589, S18-0866-Rev. D, 27-Aug-2018, each row citing its page and table.  The board's schematic links the datasheet. |
 | `team/corpus/nts0102gt.textproto`, `team/corpus/nts0104bq.textproto` | Copied from agni's `examples/jetson-project/params`, where they are Apache-2.0: facts transcribed by hand from NXP's NTS0102 (Rev. 4, 23 January 2013) and NTS0104 (Rev. 3, 3 January 2012) datasheets, each row citing its page and table. |
-| `team/corpus/index.yaml` | The listing of Vishay's SiC431 and SiC437 datasheets, Document Numbers 74589 and 75921: their numbers, revision dates, titles, ordering codes and download URLs, as Vishay publishes them at vishay.com.  It holds no PDF. |
+| `team/corpus/grm155r61h104ke14d.textproto` | Facts transcribed by hand from Murata's reference sheet GRM155R61H104KE14-01A (catalog as of Jun. 16, 2026), page 2's Rated Value table, for agni issue 2639. |
+| `team/corpus/cl05b104kb5nnnc.textproto` | Facts transcribed by hand from Samsung Electro-Mechanics' CL05B104KB5NNNC specification reference sheet, issued Apr. 11, 2024, page 1, for agni issue 2639. |
+| `team/corpus/index.yaml` | The listing of Vishay's SiC431 and SiC437 datasheets (Document Numbers 74589 and 75921), Murata's GRM155R61H104KE14 reference sheet and Samsung's CL05B104KB5NNNC reference sheet: their numbers, revision dates, titles, ordering codes and download URLs, as each vendor publishes them.  It holds no PDF. |
 | `team/projects/jetson/profiles/fan.yaml` | Ours.  It names the fan header's nets as `boards/jetson-agx-thor-baseboard` draws them. |
 | `team/projects/jetson/queries/bring-up.yaml` | Ours. |
 | `team/overlay/boards/glasgow-revC3/bom.csv` | Exported from `boards/glasgow-revC3/glasgow.kicad_sch` with KiCad 10.0.6's `kicad-cli sch export bom`, grouped by MPN, with DNP parts left out and the columns renamed to the house template.  It carries the schematic's `MPN` and `Mfg` fields, so it falls under Glasgow's 0BSD. |

@@ -1,0 +1,44 @@
+# Samsung Electro-Mechanics' CL05B104KB5NNNC, the approved alternate for the Jetson baseboard's 100 nF
+# 0402 capacitor (agni issue 2639), transcribed by hand from Samsung's specification reference sheet,
+# issued APR.11.2024, page 1. The project's approved_parts names it beside Murata's
+# GRM155R61H104KE14D, so a check judges each placement against both makers' entries.
+mpn: "CL05B104KB5NNNC"
+manufacturer: "Samsung Electro-Mechanics"
+device_class: "capacitor"
+
+docs {
+  id: "cl05b104kb5nnnc-2024-04-11"
+  title: "SPECIFICATION (Reference Sheet) CL05B104KB5NNNC, Issued date: APR.11.2024"
+  vendor: "Samsung Electro-Mechanics"
+  locator: "https://product.samsungsem.com/mlcc/CL05B104KB5NNN.do"
+}
+
+parameters {
+  name: "Rated Voltage"
+  symbol: "VDC"
+  limit_kind: LIMIT_KIND_RECOMMENDED_OPERATING
+  value { max: 50 }
+  unit: "V"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "cl05b104kb5nnnc-2024-04-11" page: 1 table_or_figure: "A. Samsung Part Number, (6) Rated Voltage" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Capacitance"
+  symbol: "C"
+  limit_kind: LIMIT_KIND_CHARACTERISTIC
+  value { min: 90 typ: 100 max: 110 }
+  unit: "nF"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "cl05b104kb5nnnc-2024-04-11" page: 1 table_or_figure: "A. Samsung Part Number, (4) Capacitance and (5) tolerance" method: "hand" confidence: 1 }
+}
+
+parameters {
+  name: "Temperature Characteristics"
+  symbol: "TA"
+  limit_kind: LIMIT_KIND_RECOMMENDED_OPERATING
+  value { min: -55 max: 125 }
+  unit: "C"
+  condition_coverage: CONDITION_COVERAGE_UNCONDITIONAL
+  prov { doc_ref: "cl05b104kb5nnnc-2024-04-11" page: 1 table_or_figure: "C. Temperature Characteristics (X7R)" method: "hand" confidence: 1 }
+}
