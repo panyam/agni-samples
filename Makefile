@@ -377,3 +377,9 @@ odb-kicad-jobs:
 	  (cd $$tmp && find $$name -type f | sort | tar -cf - -T - $(TAR_IDS) | gzip -n -9) > odb/kicad/$$name.odb.tgz; \
 	  rm -rf $$tmp; echo "wrote odb/kicad/$$name.odb.tgz"; \
 	done
+
+check-binaries: ## Fail if an executable, an archive, or a binary file over 1 MB is tracked
+	scripts/local-ci check-binaries
+
+hooks: ## Install local-ci's pre-commit and pre-push hooks
+	scripts/local-ci install-hook
